@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ブラウザだけで動くWBS（作業分解構成図）管理アプリ">
+  <meta name="theme-color" content="#ffffff">
+  <title>WBS Manager</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="btn icon-btn" id="menu" data-icon="menu" aria-label="メニュー" aria-expanded="false" aria-controls="sidebar"></button>
+    <a class="brand" href="#dashboard"><img src="assets/icons/favicon.svg" alt="" width="26" height="26"><span>WBS Manager</span></a>
+    <div class="project-switch">
+      <select id="project-select" aria-label="プロジェクトを切り替え"></select>
+      <button type="button" class="btn icon-btn" id="project-edit" data-icon="edit" aria-label="プロジェクト情報を編集" title="プロジェクト情報を編集"></button>
+    </div>
+    <div class="save-info"><div id="save-status" class="save-status saving" role="status"><i></i><span>読み込み中…</span></div><span id="updated-at"></span></div>
+    <div class="top-actions">
+      <button type="button" class="btn icon-btn" id="undo" data-icon="undo" aria-label="元に戻す" title="元に戻す（Ctrl+Z）" disabled></button>
+      <button type="button" class="btn icon-btn" id="redo" data-icon="redo" aria-label="やり直す" title="やり直す（Ctrl+Y）" disabled></button>
+      <button type="button" class="btn" id="import" data-icon="upload" title="JSONインポート" aria-label="JSONインポート"><span>JSONインポート</span></button>
+      <button type="button" class="btn" id="export" data-icon="download" title="JSONエクスポート" aria-label="JSONエクスポート"><span>JSONエクスポート</span></button>
+    </div>
+  </header>
+  <div id="banner" class="banner" role="alert" hidden></div>
+  <div class="layout">
+    <aside id="sidebar"><nav id="nav" aria-label="画面"></nav><p>データはこのブラウザ内に保存されます</p></aside>
+    <div id="scrim"></div>
+    <main id="main"></main>
+  </div>
+  <div id="toasts" class="toasts"></div>
+  <noscript>WBS Managerを使うには、ブラウザのJavaScriptを有効にしてください。</noscript>
+
+  <!-- file:// でも動くよう、ESモジュールではなく順番に読み込む通常のスクリプトにしている -->
+  <script src="js/utils.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/wbs.js"></script>
+  <script src="js/gantt.js"></script>
+  <script src="js/members.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/import-export.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

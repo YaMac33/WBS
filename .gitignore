@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+.env
+.vscode/
+.idea/
+# 書き出したプロジェクトデータを誤って公開しないため
+WBS_*.json
